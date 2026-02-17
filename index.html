@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>The Quiet Book</title>
+    <link rel="icon" type="image/x-icon" href="assets/icons/website_logo.ico">
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<div class="container writer">
+    <h1 class="app-title">The Quiet Book</h1>
+    <input id="title" placeholder="What would you like to remember?" />
+    <input type="text" id="tagsInput" placeholder="Tags (comma separated)">
+    <div id="editor"></div>
+
+    <div class="controls">
+        <button id="clearBtn">Clear</button>
+        <button id="saveBtn">Save</button>
+        <button id="exportBtn">Export</button>
+        <label for="importInput" class="import-label">
+            Import
+        </label>
+        <input type="file" id="importInput" accept=".json" hidden>
+        <button id="deleteAllBtn">Delete All</button>
+
+    </div>
+</div>
+<div class="container reader">
+    <h1 class="entry-title">“A memory, a feeling, a thought…”</h1>
+    <div id="entryDisplay"></div>
+    <div class="reader-tools">
+        <input type="text" id="searchInput" placeholder="Search memories...">
+    </div>
+
+    <div class="reader-nav">
+        <button id="prevBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="Arrow / Arrow_Left_SM">
+                <path id="Vector" d="M17 12H7M7 12L11 16M7 12L11 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            </svg>
+        </button>
+        <span id="pageIndicator"></span>
+        <button id="nextBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="Arrow / Arrow_Right_SM">
+                <path id="Vector" d="M7 12H17M17 12L13 8M17 12L13 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            </svg>
+        </button>
+
+    </div>
+</div>
+<div class="overview-section">
+    <div class="overview-controls">
+        <select id="yearFilter">
+            <option value="">All Years</option>
+        </select>
+
+        <select id="monthFilter">
+            <option value="">All Months</option>
+        </select>
+
+        <select id="dayFilter">
+            <option value="">All Days</option>
+        </select>
+    </div>
+
+
+    <div id="entriesGrid" class="entries-grid"></div>
+</div>
+
+
+<script src="scripts/script.js"></script>
+</body>
+</html>
